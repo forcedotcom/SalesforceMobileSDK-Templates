@@ -36,6 +36,6 @@ Each skill follows the same shape:
 
 ## Testing a Consumer Skill
 
-Skills must build a working app end-to-end before merging. The eval suite under [`../eval/`](../eval/README.md) exercises the agent path that consumes these skills and asserts the generated project builds: run `scripts/eval.sh mobile-sdk-ios` or `scripts/eval.sh mobile-sdk-android` locally (the app build only runs locally; CI scores with the judge alone).
+Skills must build a working app end-to-end before merging. The evaluation harness runs in the source skills repository and is not included in this public distribution. It exercises the agent path that consumes these skills and checks that the generated project builds.
 
-Per-domain evals follow the same pattern; see [`../eval/README.md`](../eval/README.md) for setup, env config, and how to add new domains.
+Use the source repository's evaluation documentation for setup, environment configuration, per-domain commands, and how to add new domains.
