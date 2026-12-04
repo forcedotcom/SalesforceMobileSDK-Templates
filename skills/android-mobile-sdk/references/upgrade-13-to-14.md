@@ -24,7 +24,7 @@ These hold regardless of the project shape (version catalog or inline dependenci
 - **Reconcile the Kotlin plugin with the `android.builtInKotlin` flag.** Two valid configurations exist: with AGP built-in Kotlin active (`android.builtInKotlin` true/unset) remove `id("org.jetbrains.kotlin.android")` from `plugins { }`, since leaving it in conflicts; or set `android.builtInKotlin=false` in `gradle.properties` and keep the plugin. (The Mobile SDK library itself sets `builtInKotlin=false`, but that is the library's internal build choice and does **not** propagate to consuming apps via Maven — a consuming app on AGP 9 gets built-in Kotlin by default, so prefer Path A and choose Path B only deliberately.) Do not remove the plugin without confirming the flag. See Step 4 below.
 - **Build target**: `./gradlew assembleDebug` from the project root unless there is reason to use a different variant.
 
-When the SDK API in this guide disagrees with reality, the upstream Kotlin source in the release wins. Release: <https://github.com/forcedotcom/SalesforceMobileSDK-Android/releases/tag/v14.0.1-rc.1>
+When the SDK API in this guide disagrees with reality, the upstream Kotlin source in the release wins. Release: <https://github.com/forcedotcom/SalesforceMobileSDK-Android/releases/tag/v14.0.1>
 
 ## Inputs
 
@@ -53,13 +53,13 @@ Before making any changes, determine:
 
 ---
 
-## Step 1 — Bump SDK dependency versions to 14.0.1-rc.1
+## Step 1 — Bump SDK dependency versions to 14.0.1
 
 ### Option A — Version catalog (`gradle/libs.versions.toml`)
 
 ```toml
 [versions]
-salesforceSDK = "14.0.1-rc.1"  # was "13.2.1"
+salesforceSDK = "14.0.1"  # was "13.2.1"
 
 [libraries]
 # Only include entries that already exist in the project — do not add new ones
@@ -70,15 +70,15 @@ salesforce-mobilesync = { module = "com.salesforce.mobilesdk:MobileSync", versio
 
 The version key name varies by project (e.g. `mobileSdk`, `salesforceSdk`), and some projects use a rich version such as `{ strictly = "13.1.3" }`. Find the key by searching for the current 13.x version string rather than assuming `salesforceSDK`. Keep any `strictly` constraint and change only the version inside it.
 
-Use version `14.0.1-rc.1` for every SDK dependency version.
+Use version `14.0.1` for every SDK dependency version.
 
 ### Option B — Inline versions in `app/build.gradle.kts`
 
 ```kotlin
 dependencies {
-    implementation("com.salesforce.mobilesdk:SalesforceSDK:14.0.1-rc.1")
-    implementation("com.salesforce.mobilesdk:SmartStore:14.0.1-rc.1")      // only if present in project
-    implementation("com.salesforce.mobilesdk:MobileSync:14.0.1-rc.1")      // only if present in project
+    implementation("com.salesforce.mobilesdk:SalesforceSDK:14.0.1")
+    implementation("com.salesforce.mobilesdk:SmartStore:14.0.1")      // only if present in project
+    implementation("com.salesforce.mobilesdk:MobileSync:14.0.1")      // only if present in project
 }
 ```
 

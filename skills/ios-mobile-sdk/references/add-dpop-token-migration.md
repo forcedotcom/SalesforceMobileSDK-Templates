@@ -6,7 +6,7 @@ The result is one SwiftUI view, one strings entry, and a small `SceneDelegate` e
 
 ## Preconditions
 
-- Mobile SDK **14.0.1 or later** is integrated and the user can log in (`SalesforceManager.initializeSDK()` or a subclass is called in `AppDelegate`). If not, run [`add-mobile-sdk.md`](add-mobile-sdk.md) first. On SDK 13 or older, or on 14.0.0, run [`upgrade-13-to-14.md`](upgrade-13-to-14.md) first and pin the SDK to `14.0.1-rc.1` or later: `DPoPMigrationManager` does not exist before 14.0.1 and the build fails with `cannot find 'DPoPMigrationManager' in scope`.
+- Mobile SDK **14.0.1 or later** is integrated and the user can log in (`SalesforceManager.initializeSDK()` or a subclass is called in `AppDelegate`). If not, run [`add-mobile-sdk.md`](add-mobile-sdk.md) first. On SDK 13 or older, or on 14.0.0, run [`upgrade-13-to-14.md`](upgrade-13-to-14.md) first and pin the SDK to `14.0.1` or later: `DPoPMigrationManager` does not exist before 14.0.1 and the build fails with `cannot find 'DPoPMigrationManager' in scope`.
 - The Connected App / External Client App the app logs in with is **DPoP-enabled in the org** (Salesforce Setup, out of scope here). Without it the upgrade fails and the user keeps their existing session.
 - The app uses the UIKit `SceneDelegate` launch flow with `AuthHelper.loginIfRequired` (the shape of the Mobile SDK templates, which host SwiftUI views inside UIKit). For a pure SwiftUI `App` lifecycle see [Step 3b](#step-3b--pure-swiftui-app-lifecycle).
 
