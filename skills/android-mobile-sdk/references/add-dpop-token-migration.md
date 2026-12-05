@@ -12,7 +12,7 @@ What the app does after this change:
 
 ## Preconditions
 
-- Mobile SDK **14.0.1 or later** is integrated (`SalesforceSDKManager` / `SmartStoreSDKManager` / `MobileSyncSDKManager.initNative(...)` in `Application.onCreate()`) and the user can log in. If not, run [`add-mobile-sdk.md`](add-mobile-sdk.md) first. On 13.x or 14.0.0, run [`upgrade-13-to-14.md`](upgrade-13-to-14.md) first and set every SDK dependency to `14.0.1-rc.1` (or the latest 14.0.1+ release): `DpopMigrationManager` does not exist before 14.0.1 (`Unresolved reference: DpopMigrationManager`).
+- Mobile SDK **14.0.1 or later** is integrated (`SalesforceSDKManager` / `SmartStoreSDKManager` / `MobileSyncSDKManager.initNative(...)` in `Application.onCreate()`) and the user can log in. If not, run [`add-mobile-sdk.md`](add-mobile-sdk.md) first. On 13.x or 14.0.0, run [`upgrade-13-to-14.md`](upgrade-13-to-14.md) first and set every SDK dependency to `14.0.1` (or the latest 14.0.1+ release): `DpopMigrationManager` does not exist before 14.0.1 (`Unresolved reference: DpopMigrationManager`).
 - `MainActivity` (the launcher activity) extends `SalesforceActivity` and overrides `onResume(client: RestClient?)`. If not, see [Other activity shapes](#other-activity-shapes).
 - The Connected App / External Client App the app logs in with is **DPoP-enabled in the org** (Salesforce Setup, out of scope here). Otherwise the upgrade fails and the user just keeps the existing session.
 

@@ -6,7 +6,7 @@ Symptom-first reference for Android Mobile SDK integration failures.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Unresolved reference: SalesforceSDKManager` (or `SmartStoreSDKManager`, `MobileSyncSDKManager`) | The SDK Maven artifact is not on the classpath, or Gradle has not synced. | Add the matching `implementation("com.salesforce.mobilesdk:<artifact>:14.0.1-rc.1")` to `app/build.gradle.kts` and run `./gradlew assembleDebug` to force resolution. |
+| `Unresolved reference: SalesforceSDKManager` (or `SmartStoreSDKManager`, `MobileSyncSDKManager`) | The SDK Maven artifact is not on the classpath, or Gradle has not synced. | Add the matching `implementation("com.salesforce.mobilesdk:<artifact>:14.0.1")` to `app/build.gradle.kts` and run `./gradlew assembleDebug` to force resolution. |
 | `Unresolved reference: SalesforceActivity` | Same cause — SDK artifact not synced. | Run `./gradlew assembleDebug`. |
 | `Unresolved reference: SyncManager` | Missing import or wrong access path. | Add `import com.salesforce.androidsdk.mobilesync.manager.SyncManager`. The `MobileSyncSDKManager` does **not** expose `SyncManager` as a property — always access it via `SyncManager.getInstance(user)`. |
 | `Unresolved reference: BiometricManager` | `androidx.biometric:biometric` dependency missing. | Add `implementation("androidx.biometric:biometric:1.1.0")`. |
@@ -65,7 +65,7 @@ Symptom-first reference for Android Mobile SDK integration failures.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Unresolved reference: DpopMigrationManager` | `DpopMigrationManager` ships in the SDK from **14.0.1**; the app is on 13.x or 14.0.0. | Set every SDK dependency (`SalesforceSDK`, `SmartStore`, `MobileSync`) to `14.0.1-rc.1` or later and sync. |
+| `Unresolved reference: DpopMigrationManager` | `DpopMigrationManager` ships in the SDK from **14.0.1**; the app is on 13.x or 14.0.0. | Set every SDK dependency (`SalesforceSDK`, `SmartStore`, `MobileSync`) to `14.0.1` or later and sync. |
 | "Securing your session…" screen stays up for a long time | The SDK never called back (for example the user pressed Back in `TokenMigrationActivity`), so the manager's timeout fallback (90 s default) applies: it reports `Failed("timed out")`, which dismisses the screen. Look for `timed out after …ms` in `adb logcat -s DPoPMigration`. If it NEVER dismisses, the callback passed to `DpopMigrationManager.migrateIfNeeded` does not hide the overlay (or `onResume(client)` returned before calling it). | Hide the overlay inside the `migrateIfNeeded` callback, as in [`add-dpop-token-migration.md`](add-dpop-token-migration.md) Step 3. Pass `timeoutMs` to tune the wait. |
 | Migration runs on every launch | A failure leaves the session on Bearer on purpose so the next launch retries (nothing is persisted). The log shows `upgrade needed, starting` then `failed, existing session kept`. | Read the failure reason. If it is `invalid_grant` or a DPoP error, the Connected App / External Client App is not DPoP-enabled in the org: enable it there. Otherwise check the device has network at launch. |
 | Log shows `skipped: already DPoP` and the screen is never shown, although the user was on Bearer | The user logged in after DPoP became the default (SDK 14), so the session is already DPoP-bound. | None. To re-test, log in with `SalesforceSDKManager.getInstance().useDPoP = false`, install the migration-enabled build over it and relaunch. |
